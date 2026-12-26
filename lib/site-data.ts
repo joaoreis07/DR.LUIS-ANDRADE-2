@@ -1,0 +1,399 @@
+/*
+ * Conteúdo central do site. Para atualizar textos, fotos, resultados,
+ * vídeos ou depoimentos, edite apenas este arquivo (veja CONTEUDO.md).
+ */
+
+export type Photo = {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
+export type ResultPair = {
+  id: string
+  label: string
+  before: Photo
+  after: Photo
+}
+
+export type Video = {
+  id: string
+  title: string
+  src: string
+  poster: string
+}
+
+export type Procedure = {
+  slug: string
+  name: string
+  short: string
+  headline: string
+  headlineAccent: string
+  intro: string
+  forWhom: string[]
+  approachTitle: string
+  approach: string
+  expect: string[]
+  cover: Photo
+  results: ResultPair[]
+  videos: Video[]
+}
+
+export const doctor = {
+  name: 'Dr. Luís Fernando Andrade',
+  shortName: 'Dr. Luís Fernando',
+  role: 'Cirurgião-dentista',
+  specialty: 'Harmonização orofacial e estética facial',
+  cro: 'CRO-SP 146.862',
+  bio: 'Cirurgião-dentista com mais de 15 anos de experiência na área da saúde e da estética, especialista em harmonização orofacial e estética facial. Já atendeu mais de 2.000 pacientes e hoje também forma outros profissionais, com mentoria em estética avançada.',
+  bioClosing:
+    'O que une quem senta na cadeira dele é a mesma vontade: melhorar sem deixar de parecer com a própria cara.',
+  philosophy:
+    'Mais do que transformar aparência, meu propósito é fazer você se sentir bem consigo mesmo.',
+  approach:
+    'Cada tratamento é pensado de forma individualizada, respeitando sua essência, naturalidade e autoestima.',
+  credentials: [
+    'Cirurgião-dentista · CRO-SP 146.862',
+    'Especialista em harmonização orofacial e estética facial',
+    'Mais de 15 anos na área da saúde e estética',
+    'Mais de 2.000 pacientes atendidos',
+    'Mentor de profissionais em estética avançada',
+  ],
+}
+
+export const contact = {
+  whatsappNumber: '5511963519834',
+  phoneDisplay: '(11) 96351-9834',
+  instagram: 'https://www.instagram.com/dr.luisfandrade',
+  instagramHandle: '@dr.luisfandrade',
+  address: 'Av. Brigadeiro Luís Antônio, 2466, cj. 32',
+  district: 'Jardim Paulista · São Paulo/SP',
+  locationNote: 'Próximo à Avenida Paulista',
+  hours: [
+    { days: 'Segunda a sexta', time: '9h às 19h' },
+    { days: 'Sábado', time: '9h às 13h' },
+  ],
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Av.+Brigadeiro+Lu%C3%ADs+Ant%C3%B4nio%2C+2466+-+Jardim+Paulista%2C+S%C3%A3o+Paulo+-+SP',
+  mapsEmbed:
+    'https://www.google.com/maps?q=Av.+Brigadeiro+Lu%C3%ADs+Ant%C3%B4nio,+2466,+Jardim+Paulista,+S%C3%A3o+Paulo&output=embed',
+  company: 'Dr. Luis Fernando Andrade LTDA',
+  cnpj: '47.614.371/0001-27',
+}
+
+export function whatsappLink(message?: string) {
+  const base = `https://wa.me/${contact.whatsappNumber}`
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base
+}
+
+export const stats = [
+  { value: '+15', label: 'anos na saúde e estética' },
+  { value: '+2.000', label: 'pacientes atendidos' },
+  { value: '5,0', label: 'nota no Google' },
+]
+
+const p = (src: string, alt: string, width: number, height: number): Photo => ({
+  src,
+  alt,
+  width,
+  height,
+})
+
+export const portraits = {
+  hero: p('/images/doutor/retrato-branco-sorriso.jpg', 'Dr. Luís Fernando Andrade sorrindo, de jaleco branco', 1800, 2652),
+  about: p('/images/doutor/retrato-branco-perfil.jpg', 'Dr. Luís Fernando Andrade em pé, olhando para o lado', 1800, 2700),
+  aboutDetail: p('/images/doutor/retrato-branco-sentado-sorriso.jpg', 'Dr. Luís Fernando Andrade sentado, sorrindo', 1800, 2846),
+  approach: p('/images/doutor/retrato-branco-sentado-perfil.jpg', 'Dr. Luís Fernando Andrade sentado, de perfil', 1800, 2700),
+  mentoria: p('/images/doutor/retrato-azul-sorriso.jpg', 'Dr. Luís Fernando Andrade de blazer azul, sorrindo', 1800, 2700),
+  mentoriaAlt: p('/images/doutor/retrato-azul-sentado.jpg', 'Dr. Luís Fernando Andrade de blazer azul, sentado', 1800, 2532),
+  contact: p('/images/doutor/retrato-branco-poltrona.jpg', 'Dr. Luís Fernando Andrade sentado em uma poltrona', 1800, 2648),
+  procedureA: p('/images/doutor/retrato-azul-perfil.jpg', 'Dr. Luís Fernando Andrade de perfil', 1800, 2700),
+  procedureB: p('/images/doutor/retrato-azul-olhar.jpg', 'Dr. Luís Fernando Andrade olhando para baixo', 1800, 2634),
+  procedureC: p('/images/doutor/retrato-branco-bracos-cruzados.jpg', 'Dr. Luís Fernando Andrade de braços cruzados', 1800, 2700),
+}
+
+const pair = (
+  folder: string,
+  n: number,
+  label: string,
+  region: string,
+  size: [number, number],
+  sizeAfter: [number, number],
+): ResultPair => ({
+  id: `${folder}-${n}`,
+  label,
+  before: p(`/images/resultados/${folder}/caso-${n}-antes.jpg`, `${region} antes do procedimento, ${label.toLowerCase()}`, size[0], size[1]),
+  after: p(`/images/resultados/${folder}/caso-${n}-depois.jpg`, `${region} depois do procedimento, ${label.toLowerCase()}`, sizeAfter[0], sizeAfter[1]),
+})
+
+export const procedures: Procedure[] = [
+  {
+    slug: 'blefaro-peel',
+    name: 'Blefaro Peel',
+    short: 'Para o olhar pesado, mesmo depois de uma boa noite de sono.',
+    headline: 'Um olhar mais leve,',
+    headlineAccent: 'sem cirurgia e sem corte.',
+    intro:
+      'Você dorme bem e mesmo assim o espelho mostra um olhar pesado, com a pálpebra mais caída e a pele fina e marcada ao redor dos olhos. Maquiagem disfarça, mas não resolve.',
+    forWhom: [
+      'Olhar cansado mesmo descansada',
+      'Pálpebra pesada ou caída',
+      'Pele fina e marcada ao redor dos olhos',
+      'Quer suavizar sem cirurgia',
+    ],
+    approachTitle: 'Antes de aplicar qualquer coisa, uma consulta da sua pele.',
+    approach:
+      'O Dr. Luís Fernando consulta sua pele e te diz com honestidade o que faz sentido no seu caso. A indicação vem da avaliação, nunca de um protocolo repetido.',
+    expect: [
+      'Consulta da pele antes de qualquer decisão',
+      'Orientação honesta sobre o que faz sentido para você',
+      'Procedimento sem cirurgia e sem corte',
+      'Acompanhamento depois, não só na aplicação',
+    ],
+    cover: p('/images/resultados/blefaro-peel/caso-1-depois.jpg', 'Resultado do caso 01 de Blefaro Peel', 1304, 624),
+    results: [
+      pair('blefaro-peel', 1, 'Caso 01', 'Região dos olhos', [1304, 597], [1304, 624]),
+      pair('blefaro-peel', 2, 'Caso 02', 'Região dos olhos', [1304, 584], [1304, 554]),
+      pair('blefaro-peel', 3, 'Caso 03', 'Região dos olhos', [1304, 575], [1304, 586]),
+      pair('blefaro-peel', 4, 'Caso 04', 'Região dos olhos', [1304, 562], [1304, 562]),
+    ],
+    videos: [],
+  },
+  {
+    slug: 'preenchimento-labial',
+    name: 'Preenchimento labial',
+    short: 'Lábios na medida do seu rosto, sem resultado artificial.',
+    headline: 'Lábios na medida do seu rosto,',
+    headlineAccent: 'sem aquele resultado artificial.',
+    intro:
+      'Quase ninguém que procura preenchimento quer boca grande. Quer contorno, hidratação e proporção, sem que fique na cara que mexeu.',
+    forWhom: [
+      'Lábio fino ou sem contorno',
+      'Quer hidratação e definição',
+      'Tem medo de ficar artificial',
+    ],
+    approachTitle: 'Proporção estudada, não um padrão repetido.',
+    approach:
+      'A quantidade, o ponto de aplicação e o tipo de ácido hialurônico saem da sua consulta, não de um padrão repetido em todo mundo. O Dr. Luís estuda as proporções da boca e do terço inferior do rosto antes de propor qualquer coisa.',
+    expect: [
+      'Especialista em harmonização orofacial',
+      'Estudo das proporções da boca e do terço inferior do rosto',
+      'Plano definido a partir do seu rosto',
+      'Técnica que ele também ensina a outros profissionais',
+    ],
+    cover: p('/images/resultados/preenchimento-labial/caso-1-depois.jpg', 'Resultado do caso 01 de preenchimento labial', 1402, 668),
+    results: [
+      pair('preenchimento-labial', 1, 'Caso 01', 'Lábios', [1399, 666], [1402, 668]),
+      pair('preenchimento-labial', 2, 'Caso 02', 'Lábios', [1466, 698], [1470, 700]),
+    ],
+    videos: [],
+  },
+  {
+    slug: 'harmonizacao-orofacial',
+    name: 'Harmonização orofacial',
+    short: 'O rosto entendido como um todo, com proporção e naturalidade.',
+    headline: 'Equilíbrio para o rosto,',
+    headlineAccent: 'respeitando seus traços.',
+    intro:
+      'A harmonização orofacial é uma especialidade reconhecida do cirurgião-dentista, focada nas proporções da face e da boca. O objetivo é valorizar sua beleza e identidade, evitando excessos.',
+    forWhom: [
+      'Quer um rosto mais equilibrado e descansado',
+      'Busca resultado natural, sem padrão de fábrica',
+      'Prefere um plano pensado para o rosto inteiro',
+    ],
+    approachTitle: 'Primeiro entender o rosto. Depois, decidir.',
+    approach:
+      'A consulta é individualizada e focada em entender suas queixas, objetivos e características faciais para criar um plano personalizado. O que vai ser feito, em qual ordem e com qual produto é definido a partir do seu rosto.',
+    expect: [
+      'Avaliação das proporções da face e da boca',
+      'Plano individual, sem pacote padrão',
+      'Produtos regularizados e protocolos atualizados',
+      'Acompanhamento depois do procedimento',
+    ],
+    cover: portraits.procedureC,
+    results: [],
+    videos: [],
+  },
+  {
+    slug: 'lentes-em-resina',
+    name: 'Lentes em resina',
+    short: 'Forma, cor e proporção do sorriso planejadas com delicadeza.',
+    headline: 'Um sorriso que conversa',
+    headlineAccent: 'com o seu rosto.',
+    intro:
+      'As lentes em resina ajustam forma, cor e proporção dos dentes para um sorriso mais harmônico. O planejamento considera o rosto, os lábios e a expressão de cada paciente.',
+    forWhom: [
+      'Quer melhorar forma ou cor dos dentes',
+      'Busca um sorriso mais harmônico e natural',
+      'Prefere conversar sobre as possibilidades antes de decidir',
+    ],
+    approachTitle: 'O sorriso planejado junto com a face.',
+    approach:
+      'Como cirurgião-dentista e especialista em harmonização orofacial, o Dr. Luís Fernando avalia o sorriso dentro do contexto do rosto. A indicação e o plano são definidos na consulta.',
+    expect: [
+      'Avaliação do sorriso e da face',
+      'Indicação honesta para o seu caso',
+      'Planejamento individual',
+      'Orientação sobre cuidados e manutenção',
+    ],
+    cover: p('/images/clinica/consultorio-7.jpg', 'Cadeira odontológica no consultório', 960, 1280),
+    results: [],
+    videos: [],
+  },
+  {
+    slug: 'peelings-quimicos',
+    name: 'Peelings químicos',
+    short: 'Renovação da pele com indicação individual.',
+    headline: 'Pele renovada,',
+    headlineAccent: 'com indicação para o seu caso.',
+    intro:
+      'Os peelings químicos promovem a renovação controlada da pele. O tipo e a intensidade dependem da sua pele, dos seus objetivos e da sua rotina.',
+    forWhom: [
+      'Quer uma pele com aspecto mais uniforme',
+      'Deseja cuidar da textura e do viço',
+      'Prefere uma indicação feita após avaliação',
+    ],
+    approachTitle: 'Sua pele avaliada antes de qualquer indicação.',
+    approach:
+      'O Dr. Luís Fernando consulta sua pele, explica as opções e orienta o preparo e os cuidados posteriores. Tempo de recuperação e resultados variam conforme cada caso e são detalhados na consulta.',
+    expect: [
+      'Avaliação da pele',
+      'Explicação clara das opções',
+      'Orientação de cuidados antes e depois',
+      'Acompanhamento do processo',
+    ],
+    cover: p('/images/clinica/consultorio-9.jpg', 'Sala de atendimento do consultório', 960, 1280),
+    results: [],
+    videos: [],
+  },
+]
+
+export function getProcedure(slug: string) {
+  return procedures.find((item) => item.slug === slug)
+}
+
+export const mentoria = {
+  name: 'Mentoria VIP',
+  kicker: 'Para profissionais',
+  headline: 'Estética avançada,',
+  headlineAccent: 'ensinada por quem pratica.',
+  intro:
+    'Além de atender pacientes, o Dr. Luís Fernando forma outros profissionais com mentoria em estética avançada. A mesma filosofia do consultório: técnica, critério e naturalidade.',
+  forWhom: [
+    'Profissionais da saúde que atuam ou querem atuar com estética facial',
+    'Quem busca aprofundar técnica com acompanhamento próximo',
+    'Quem valoriza resultados naturais e atendimento individual',
+  ],
+  pillars: [
+    {
+      title: 'Experiência real de consultório',
+      text: 'Mais de 15 anos na área da saúde e estética e mais de 2.000 pacientes atendidos.',
+    },
+    {
+      title: 'Técnica com critério',
+      text: 'A mesma abordagem aplicada no consultório: consulta, plano individual e execução com foco em naturalidade.',
+    },
+    {
+      title: 'Contato direto',
+      text: 'Formato, conteúdo e próximas turmas são apresentados diretamente pela equipe.',
+    },
+  ],
+  whatsappMessage:
+    'Olá! Sou profissional da área e tenho interesse na Mentoria VIP do Dr. Luís Fernando. Gostaria de saber mais.',
+  photos: [] as Photo[],
+  videos: [] as Video[],
+}
+
+export const approachSteps = [
+  {
+    title: 'Consulta de verdade',
+    text: 'O Dr. Luís Fernando examina seu rosto, escuta o que te incomoda e te diz o que é indicado de fato. Se não for o caso, ele é honesto e fala.',
+  },
+  {
+    title: 'Plano individual',
+    text: 'Nada de pacote padrão. O que vai ser feito, em qual ordem e com qual produto é definido a partir do seu rosto.',
+  },
+  {
+    title: 'Execução com critério',
+    text: 'Procedimento conduzido por quem faz isso há mais de 15 anos e ainda ensina outros profissionais, em ambiente reservado e com foco em resultado natural.',
+  },
+]
+
+export const clinicPhotos: (Photo & { caption: string })[] = [
+  { ...p('/images/clinica/consultorio-1.jpg', 'Recepção do consultório com poltrona e logotipo', 1200, 1600), caption: 'Recepção' },
+  { ...p('/images/clinica/consultorio-6.jpg', 'Sala de consulta com mesa e poltronas', 960, 1280), caption: 'Sala de consulta' },
+  { ...p('/images/clinica/consultorio-4.jpg', 'Corredor com iluminação linear', 1200, 1600), caption: 'Corredor' },
+  { ...p('/images/clinica/consultorio-8.jpg', 'Sala clínica com obra de arte e certificados', 960, 1280), caption: 'Sala clínica' },
+  { ...p('/images/clinica/consultorio-2.jpg', 'Espaço café do consultório', 1200, 1600), caption: 'Espaço café' },
+  { ...p('/images/clinica/consultorio-5.jpg', 'Lavabo com espelho dourado', 960, 1280), caption: 'Lavabo' },
+]
+
+export const clinicHighlights = [
+  'Atendimento individual e reservado, sem sala de espera lotada',
+  'Consulta conduzida do começo ao fim pelo próprio Dr. Luís Fernando',
+  'Ambiente pensado para quem valoriza discrição',
+]
+
+// Depoimentos reproduzidos do site atual. Confirmar a origem (Google) com o doutor.
+export const testimonials = [
+  {
+    name: 'Mariana S.',
+    text: 'Profissional excepcional. Resultado super natural no preenchimento labial, ninguém percebeu que fiz, só notaram que estou diferente. Dr. Luís é honesto e não empurra procedimento.',
+  },
+  {
+    name: 'Carolina A.',
+    text: 'Fiz o blefaro peel e o resultado superou minha expectativa. Olhar mais descansado sem perder a expressão. Atendimento impecável do início ao fim.',
+  },
+  {
+    name: 'Camila T.',
+    text: 'Dr. Luís é técnico, didático e honesto. Disse que eu não precisava de tudo que eu queria fazer e me orientou no que realmente fazia sentido.',
+  },
+  {
+    name: 'Beatriz L.',
+    text: 'Confiei a minha estética facial a ele e não me arrependo. Consulta muito detalhada, ele explica tudo e respeita os limites do seu rosto.',
+  },
+  {
+    name: 'Renata D.',
+    text: 'Atendimento de outro nível. Ele realmente escuta antes de propor qualquer coisa. Saí da consulta com a sensação de que estava em boas mãos.',
+  },
+  {
+    name: 'Gabriela O.',
+    text: 'Já fiz vários procedimentos com ele e sempre saio satisfeita. Ele entende o rosto como um todo, não trata só uma região isolada.',
+  },
+]
+
+export const faq = [
+  {
+    q: 'Por que fazer esses procedimentos com um dentista?',
+    a: 'Harmonização orofacial é especialidade reconhecida do cirurgião-dentista, focada nas proporções da face e da boca. O Dr. Luís Fernando é especialista na área e ainda forma outros profissionais nela.',
+  },
+  {
+    q: 'O resultado fica natural mesmo?',
+    a: 'Naturalidade é o ponto central do trabalho. A quantidade e a técnica são calibradas para o seu rosto, não para um padrão aplicado em todo mundo.',
+  },
+  {
+    q: 'Como funciona a consulta?',
+    a: 'A consulta é individualizada e focada em entender suas queixas, objetivos e características faciais para criar um plano personalizado.',
+  },
+  {
+    q: 'Os produtos são seguros?',
+    a: 'O Dr. Luís trabalha com produtos regularizados e protocolos atualizados, e explica na consulta exatamente o que será usado no seu caso.',
+  },
+  {
+    q: 'Quanto tempo dura o resultado?',
+    a: 'Varia conforme o procedimento, sua pele e seus hábitos. Isso é detalhado na consulta, sem promessa genérica.',
+  },
+  {
+    q: 'Quanto custa?',
+    a: 'O investimento é definido depois da consulta, porque o plano é individual. Sem pacote de prateleira.',
+  },
+]
+
+export const availabilityOptions = [
+  { value: 'sim', label: 'Sim, tenho', phrase: 'tenho disponibilidade nas próximas semanas' },
+  { value: 'horario', label: 'Depende do horário', phrase: 'depende do horário' },
+  { value: 'proximo-mes', label: 'Só no próximo mês', phrase: 'consigo ir só no próximo mês' },
+] as const
+
+export const UNSURE_OPTION = 'Ainda não sei'

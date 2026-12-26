@@ -1,0 +1,340 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Marfim, areia, nude, café espresso e dourado champagne */
+  --background: #faf6ef;
+  --foreground: #2b2420;
+  --card: #f2e9dd;
+  --card-foreground: #2b2420;
+  --popover: #faf6ef;
+  --popover-foreground: #2b2420;
+  --primary: #2b2420;
+  --primary-foreground: #faf6ef;
+  --secondary: #f2e9dd;
+  --secondary-foreground: #2b2420;
+  --muted: #f2e9dd;
+  --muted-foreground: #6b5f55;
+  --accent: #e9d8c9;
+  --accent-foreground: #2b2420;
+  --destructive: #a2412f;
+  --border: #e2d5c4;
+  --input: #dccbb7;
+  --ring: #a8874f;
+  --gold: #b8975a;
+  --gold-deep: #8a6c3a;
+  --radius: 0.25rem;
+
+  --chart-1: #b8975a;
+  --chart-2: #e9d8c9;
+  --chart-3: #6b5f55;
+  --chart-4: #f2e9dd;
+  --chart-5: #2b2420;
+  --sidebar: #faf6ef;
+  --sidebar-foreground: #2b2420;
+  --sidebar-primary: #2b2420;
+  --sidebar-primary-foreground: #faf6ef;
+  --sidebar-accent: #f2e9dd;
+  --sidebar-accent-foreground: #2b2420;
+  --sidebar-border: #e2d5c4;
+  --sidebar-ring: #a8874f;
+}
+
+@theme inline {
+  --font-sans: var(--font-jost), 'Jost', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--foreground);
+  }
+}
+
+/* Kicker: rótulo pequeno com fio dourado */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 500;
+}
+.kicker::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Fio de luz: elemento-assinatura inspirado na iluminação linear do consultório */
+.light-line {
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+  height: 1px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1600ms var(--ease-silk);
+}
+.light-line-v {
+  background: linear-gradient(180deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+  width: 1px;
+  transform-origin: center top;
+  transform: scaleY(0);
+  transition: transform 1800ms var(--ease-silk);
+}
+[data-visible='true'] .light-line,
+.light-line[data-visible='true'] {
+  transform: scaleX(1);
+}
+[data-visible='true'] .light-line-v,
+.light-line-v[data-visible='true'] {
+  transform: scaleY(1);
+}
+
+/* Revelação na rolagem */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1100ms var(--ease-silk),
+    transform 1100ms var(--ease-silk);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Imagem revelada por cortina */
+.reveal-image img {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.12);
+  transition:
+    clip-path 1500ms var(--ease-silk),
+    transform 2200ms var(--ease-silk);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal-image[data-visible='true'] img {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+/* Entrada cinematográfica da seção principal */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: scale(1.02) translateY(0);
+  }
+  50% {
+    transform: scale(1.05) translateY(-1.5%);
+  }
+}
+.animate-rise {
+  opacity: 0;
+  animation: rise 1200ms var(--ease-silk) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+.animate-curtain {
+  clip-path: inset(0 0 100% 0);
+  animation: curtain 1700ms var(--ease-silk) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+.animate-settle {
+  animation: settle 2600ms var(--ease-silk) both;
+  animation-delay: var(--delay, 0ms);
+}
+.animate-draw-x {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: draw-x 1800ms var(--ease-silk) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+.animate-draw-y {
+  transform-origin: center top;
+  transform: scaleY(0);
+  animation: draw-y 2000ms var(--ease-silk) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+.animate-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+
+/* Link com sublinhado deslizante */
+.link-underline {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 500ms var(--ease-silk);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Dialog nativo */
+dialog.sheet {
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+dialog.sheet::backdrop {
+  background: rgb(43 36 32 / 0.45);
+  backdrop-filter: blur(6px);
+}
+dialog.sheet[open] {
+  animation: rise 600ms var(--ease-silk);
+}
+
+/* FAQ */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details .faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 500ms var(--ease-silk);
+}
+details[open] .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal,
+  .animate-rise {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-image img,
+  .animate-curtain {
+    clip-path: none;
+    transform: none;
+  }
+  .light-line,
+  .light-line-v,
+  .animate-draw-x,
+  .animate-draw-y {
+    transform: none;
+  }
+}

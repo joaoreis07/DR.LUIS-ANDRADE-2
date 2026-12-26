@@ -1,0 +1,130 @@
+'use client'
+
+import { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import { Reveal } from '@/components/reveal'
+import { mentoria, portraits, procedures } from '@/lib/site-data'
+import { procedurePhotos } from '@/lib/procedure-photos'
+import { cn } from '@/lib/utils'
+
+const items = [
+  ...procedures.map((item) => ({
+    href: `/procedimentos/${item.slug}`,
+    name: item.name,
+    short: item.short,
+    headline: item.headline,
+    description: item.intro,
+    approach: item.approachTitle,
+    photo: procedurePhotos[item.slug]?.[0] ?? item.cover,
+    tag: item.results.length > 0 ? 'Com resultados' : procedurePhotos[item.slug]?.length ? 'Com fotos' : undefined,
+    highlight: false,
+  })),
+  {
+    href: '/mentoria',
+    name: mentoria.name,
+    short: 'Para profissionais que desejam aprofundar a prática em estética avançada.',
+    headline: mentoria.headline,
+    description: mentoria.intro,
+    approach: 'Formação em estética avançada',
+    photo: portraits.mentoria,
+    tag: mentoria.kicker,
+    highlight: true,
+  },
+]
+
+export function ProceduresIndex() {
+  const [active, setActive] = useState(0)
+
+  return (
+    <section id="procedimentos" aria-labelledby="procedimentos-title" className="py-20 sm:py-28 lg:py-36">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mb-14 flex flex-col gap-6 lg:mb-20 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-6">
+            <Reveal>
+              <p className="kicker">Áreas de atuação</p>
+            </Reveal>
+            <Reveal delay={100}>
+              <h2 id="procedimentos-title" className="font-serif text-4xl font-light leading-[1.05] text-balance sm:text-5xl lg:text-6xl">
+                Procedimentos
+              </h2>
+            </Reveal>
+          </div>
+          <Reveal delay={200}>
+            <p className="max-w-md text-base leading-relaxed text-muted-foreground">
+              Escolha um procedimento para conhecer a abordagem do Dr. Luís Fernando e, quando disponíveis, os resultados
+              de pacientes.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="grid gap-12 lg:grid-cols-12">
+          <ul className="flex flex-col lg:col-span-7">
+            {items.map((item, i) => (
+              <Reveal as="li" key={item.href} delay={i * 70} className="border-t border-border last:border-b">
+                <Link
+                  href={item.href}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className="group flex items-center gap-5 py-6 sm:py-8"
+                >
+                  <span className="flex flex-1 flex-col gap-2">
+                    <span className="flex flex-wrap items-center gap-3">
+                      <span
+                        className={cn(
+                          'font-serif text-3xl font-light transition-transform duration-700 ease-[var(--ease-silk)] sm:text-4xl lg:text-5xl lg:group-hover:translate-x-3',
+                          item.highlight && 'italic text-gold-deep',
+                        )}
+                      >
+                        {item.name}
+                      </span>
+                      {item.tag && (
+                        <span
+                          className={cn(
+                            'rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.2em]',
+                            item.highlight ? 'border-gold bg-accent text-foreground' : 'border-border text-muted-foreground',
+                          )}
+                        >
+                          {item.tag}
+                        </span>
+                      )}
+                    </span>
+                    <span className="max-w-[46ch] text-sm leading-relaxed text-muted-foreground transition-transform duration-700 ease-[var(--ease-silk)] lg:group-hover:translate-x-3">
+                      {item.short}
+                    </span>
+                  </span>
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:border-gold group-hover:bg-primary group-hover:text-primary-foreground">
+                    <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+
+          <div className="hidden lg:col-span-5 lg:block">
+            <article className="sticky top-28 flex flex-col gap-5 border border-border bg-card p-6 xl:p-8">
+              <p className="kicker">{items[active].name}</p>
+              <div key={items[active].href} className="flex flex-col gap-5">
+                <div className="relative h-48 w-full overflow-hidden bg-background xl:h-56">
+                  <Image
+                    src={items[active].photo.src}
+                    alt={items[active].photo.alt}
+                    fill
+                    sizes="(min-width: 1280px) 420px, 35vw"
+                    className="object-contain"
+                  />
+                </div>
+                <h3 className="font-serif text-3xl font-light leading-tight text-gold-deep xl:text-4xl">
+                  {items[active].headline}
+                </h3>
+                <p className="text-base leading-relaxed text-muted-foreground">{items[active].description}</p>
+                <p className="border-t border-border pt-5 text-sm leading-relaxed">{items[active].approach}</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
