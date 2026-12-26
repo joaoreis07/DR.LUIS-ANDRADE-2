@@ -308,6 +308,30 @@ details[open] .faq-answer {
   scrollbar-width: none;
 }
 
+@media (max-width: 767px) {
+  .reveal {
+    transform: translateY(14px);
+    transition-duration: 550ms;
+  }
+  .reveal[data-visible='true'] {
+    transform: none;
+  }
+  .reveal-image img {
+    transition-duration: 750ms;
+  }
+  .animate-rise {
+    animation-duration: 700ms;
+    animation-delay: min(var(--delay, 0ms), 180ms);
+  }
+  .animate-curtain,
+  .animate-settle,
+  .animate-draw-x,
+  .animate-draw-y {
+    animation-duration: 800ms;
+    animation-delay: min(var(--delay, 0ms), 180ms);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

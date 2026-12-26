@@ -36,6 +36,11 @@ export function Reveal({
   useEffect(() => {
     const node = ref.current
     if (!node) return
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true)
+      return
+    }
+    const mobile = window.matchMedia('(max-width: 767px)').matches
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -43,7 +48,7 @@ export function Reveal({
           observer.disconnect()
         }
       },
-      { threshold, rootMargin: '0px 0px -8% 0px' },
+      { threshold: mobile ? 0.04 : threshold, rootMargin: mobile ? '0px 0px 0px 0px' : '0px 0px -8% 0px' },
     )
     observer.observe(node)
     return () => observer.disconnect()

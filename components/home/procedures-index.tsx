@@ -69,13 +69,13 @@ export function ProceduresIndex() {
                   href={item.href}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
-                  className="group flex items-center gap-5 py-6 sm:py-8"
+                  className="group flex items-center gap-3 py-5 sm:gap-5 sm:py-8"
                 >
                   <span className="flex flex-1 flex-col gap-2">
                     <span className="flex flex-wrap items-center gap-3">
                       <span
                         className={cn(
-                          'font-serif text-3xl font-light transition-transform duration-700 ease-[var(--ease-silk)] sm:text-4xl lg:text-5xl lg:group-hover:translate-x-3',
+                          'font-serif text-2xl font-light leading-tight transition-transform duration-700 ease-[var(--ease-silk)] sm:text-4xl lg:text-5xl lg:group-hover:translate-x-3',
                           item.highlight && 'italic text-gold-deep',
                         )}
                       >
@@ -96,7 +96,13 @@ export function ProceduresIndex() {
                       {item.short}
                     </span>
                   </span>
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:border-gold group-hover:bg-primary group-hover:text-primary-foreground">
+                  <span className="relative size-20 shrink-0 overflow-hidden bg-card sm:size-24 lg:hidden">
+                    <Image src={item.photo.src} alt="" fill sizes="96px" className={item.href === '/procedimentos/preenchimento-labial' ? 'object-contain' : 'object-cover'} />
+                    <span className="absolute bottom-1 right-1 flex size-6 items-center justify-center rounded-full bg-background/90 text-foreground">
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </span>
+                  </span>
+                  <span className="hidden size-11 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:border-gold group-hover:bg-primary group-hover:text-primary-foreground lg:flex">
                     <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
                   </span>
                 </Link>
