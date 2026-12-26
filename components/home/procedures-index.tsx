@@ -106,13 +106,14 @@ export function ProceduresIndex() {
             <article className="sticky top-28 flex flex-col gap-5 border border-border bg-card p-6 xl:p-8">
               <p className="kicker">{items[active].name}</p>
               <div key={items[active].href} className="flex flex-col gap-5">
-                <div className="relative h-48 w-full overflow-hidden bg-background xl:h-56">
+                  <div className="w-full overflow-hidden">
                   <Image
                     src={items[active].photo.src}
                     alt={items[active].photo.alt}
-                    fill
+                      width={items[active].photo.width}
+                      height={items[active].photo.height}
                     sizes="(min-width: 1280px) 420px, 35vw"
-                    className="object-contain"
+                      className="block h-auto w-full"
                   />
                 </div>
                 <h3 className="font-serif text-3xl font-light leading-tight text-gold-deep xl:text-4xl">
