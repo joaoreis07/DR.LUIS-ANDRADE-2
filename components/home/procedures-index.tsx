@@ -61,7 +61,45 @@ export function ProceduresIndex() {
           </Reveal>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="md:hidden">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <p className="text-xs uppercase tracking-[0.2em] text-gold-deep">Explore os procedimentos</p>
+            <span className="text-xs text-muted-foreground">Deslize para ver →</span>
+          </div>
+          <ul aria-label="Procedimentos" className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:thin]">
+            {items.map((item, i) => (
+              <li key={item.href} className="w-[85vw] max-w-[380px] shrink-0 snap-center">
+                <Link href={item.href} className="group flex h-full flex-col overflow-hidden border border-border bg-card">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-background">
+                    <Image
+                      src={item.photo.src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 480px) 85vw, 380px"
+                      className="object-cover"
+                      style={{ objectPosition: item.highlight ? 'center 22%' : 'center' }}
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs text-foreground">
+                      {String(i + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-3 p-5">
+                    {item.tag && <p className="text-[10px] uppercase tracking-[0.2em] text-gold-deep">{item.tag}</p>}
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className={cn('font-serif text-[1.9rem] font-light leading-tight', item.highlight && 'italic text-gold-deep')}>{item.name}</h3>
+                      <span className="mt-1 flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-gold-deep">
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{item.short}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="hidden gap-12 md:grid lg:grid-cols-12">
           <ul className="flex flex-col lg:col-span-7">
             {items.map((item, i) => (
               <Reveal as="li" key={item.href} delay={i * 70} className="border-t border-border last:border-b">
