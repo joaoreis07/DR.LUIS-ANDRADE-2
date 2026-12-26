@@ -17,7 +17,9 @@ const items = [
     headline: item.headline,
     description: item.intro,
     approach: item.approachTitle,
-    photo: procedurePhotos[item.slug]?.[0] ?? item.cover,
+    photo: item.slug === 'preenchimento-labial'
+      ? { src: '/images/procedimentos/preenchimento-labial/previa-comparacao.png', alt: 'Comparação antes e depois do preenchimento labial', width: 1128, height: 520 }
+      : procedurePhotos[item.slug]?.[0] ?? item.cover,
     tag: item.results.length > 0 ? 'Com resultados' : procedurePhotos[item.slug]?.length ? 'Com fotos' : undefined,
     highlight: false,
   })),
@@ -106,7 +108,7 @@ export function ProceduresIndex() {
             <article className="sticky top-28 flex flex-col gap-5 border border-border bg-card p-6 xl:p-8">
               <p className="kicker">{items[active].name}</p>
               <div key={items[active].href} className="flex flex-col gap-5">
-                  <div className="w-full overflow-hidden">
+                  <div className="relative w-full overflow-hidden">
                   <Image
                     src={items[active].photo.src}
                     alt={items[active].photo.alt}
@@ -115,6 +117,12 @@ export function ProceduresIndex() {
                     sizes="(min-width: 1280px) 420px, 35vw"
                       className="block h-auto w-full"
                   />
+                    {items[active].href === '/procedimentos/preenchimento-labial' && (
+                      <div className="pointer-events-none absolute inset-x-2 top-2 flex justify-between gap-2">
+                        <span className="rounded-full bg-background/90 px-3 py-1 text-xs">Antes</span>
+                        <span className="rounded-full bg-background/90 px-3 py-1 text-xs">Depois</span>
+                      </div>
+                    )}
                 </div>
                 <h3 className="font-serif text-3xl font-light leading-tight text-gold-deep xl:text-4xl">
                   {items[active].headline}
