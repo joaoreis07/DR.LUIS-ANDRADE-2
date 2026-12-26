@@ -105,7 +105,7 @@ export function SiteHeader() {
                 className="animate-rise border-b border-border"
                 style={{ '--delay': `${80 + i * 70}ms` } as CSSProperties}
               >
-                <Link href={item.href} className="flex items-center justify-between py-5 font-serif text-3xl">
+                <Link href={item.href} onClick={() => setMenuOpen(false)} className="flex items-center justify-between py-5 font-serif text-3xl">
                   {item.label}
                   <ArrowUpRight className="size-5 text-gold" aria-hidden="true" />
                 </Link>

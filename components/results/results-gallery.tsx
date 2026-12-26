@@ -18,7 +18,7 @@ export function ResultsGallery({ results, procedureName, stacked = false, compac
 
   return (
     <>
-      <ol className={compact ? 'grid grid-cols-1 items-start gap-6 md:grid-cols-2' : 'flex flex-col gap-16 sm:gap-24'}>
+      <ol className={compact ? 'mx-auto grid max-w-5xl grid-cols-1 items-start gap-6 lg:grid-cols-2' : 'flex flex-col gap-16 sm:gap-24'}>
         {results.map((pair, i) => (
           <li key={pair.id}>
             <figure className="flex flex-col gap-5">
