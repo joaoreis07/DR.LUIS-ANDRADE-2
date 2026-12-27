@@ -8,39 +8,39 @@
   /* Marfim, areia, nude, café espresso e dourado champagne */
   --background: #faf6ef;
   --foreground: #2b2420;
-  --card: #f2e9dd;
+  --card: #f0dfc8;
   --card-foreground: #2b2420;
   --popover: #faf6ef;
   --popover-foreground: #2b2420;
   --primary: #2b2420;
   --primary-foreground: #faf6ef;
-  --secondary: #f2e9dd;
+  --secondary: #f0dfc8;
   --secondary-foreground: #2b2420;
-  --muted: #f2e9dd;
-  --muted-foreground: #6b5f55;
-  --accent: #e9d8c9;
+  --muted: #f3e7d8;
+  --muted-foreground: #66564a;
+  --accent: #e8c69a;
   --accent-foreground: #2b2420;
   --destructive: #a2412f;
-  --border: #e2d5c4;
-  --input: #dccbb7;
-  --ring: #a8874f;
-  --gold: #b8975a;
-  --gold-deep: #8a6c3a;
+  --border: #d9bea0;
+  --input: #cbaa7d;
+  --ring: #a2763e;
+  --gold: #c58e3e;
+  --gold-deep: #805522;
   --radius: 0.25rem;
 
-  --chart-1: #b8975a;
-  --chart-2: #e9d8c9;
-  --chart-3: #6b5f55;
-  --chart-4: #f2e9dd;
+  --chart-1: #c58e3e;
+  --chart-2: #e8c69a;
+  --chart-3: #66564a;
+  --chart-4: #f0dfc8;
   --chart-5: #2b2420;
   --sidebar: #faf6ef;
   --sidebar-foreground: #2b2420;
   --sidebar-primary: #2b2420;
   --sidebar-primary-foreground: #faf6ef;
-  --sidebar-accent: #f2e9dd;
+  --sidebar-accent: #f0dfc8;
   --sidebar-accent-foreground: #2b2420;
-  --sidebar-border: #e2d5c4;
-  --sidebar-ring: #a8874f;
+  --sidebar-border: #d8c2a5;
+  --sidebar-ring: #a2763e;
 }
 
 @theme inline {
@@ -107,6 +107,21 @@
   }
 }
 
+@keyframes testimonial-scroll-up {
+  to { transform: translateY(-50%); }
+}
+@keyframes testimonial-scroll-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+.testimonial-marquee { mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); }
+.testimonial-marquee-track { align-self: start; animation: testimonial-scroll-up 34s linear infinite; }
+.testimonial-marquee-track:hover { animation-play-state: paused; }
+.testimonial-marquee-reverse { animation-name: testimonial-scroll-down; }
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee-track { animation: none; }
+}
+
 /* Kicker: rótulo pequeno com fio dourado */
 .kicker {
   display: inline-flex;
@@ -158,6 +173,10 @@
     transform 1100ms var(--ease-silk);
   transition-delay: var(--delay, 0ms);
 }
+.reveal:not([data-visible]) {
+  opacity: 1;
+  transform: none;
+}
 .reveal[data-visible='true'] {
   opacity: 1;
   transform: none;
@@ -171,6 +190,10 @@
     clip-path 1500ms var(--ease-silk),
     transform 2200ms var(--ease-silk);
   transition-delay: var(--delay, 0ms);
+}
+.reveal-image:not([data-visible]) img {
+  clip-path: inset(0 0 0 0);
+  transform: none;
 }
 .reveal-image[data-visible='true'] img {
   clip-path: inset(0 0 0 0);
@@ -230,29 +253,30 @@
   }
 }
 .animate-rise {
-  opacity: 0;
-  animation: rise 1200ms var(--ease-silk) forwards;
+  opacity: 1;
+  animation: rise 1200ms var(--ease-silk) both;
   animation-delay: var(--delay, 0ms);
 }
 .animate-curtain {
-  clip-path: inset(0 0 100% 0);
-  animation: curtain 1700ms var(--ease-silk) forwards;
+  clip-path: inset(0 0 0 0);
+  animation: curtain 1700ms var(--ease-silk) both;
   animation-delay: var(--delay, 0ms);
 }
 .animate-settle {
+  transform: none;
   animation: settle 2600ms var(--ease-silk) both;
   animation-delay: var(--delay, 0ms);
 }
 .animate-draw-x {
   transform-origin: left center;
-  transform: scaleX(0);
-  animation: draw-x 1800ms var(--ease-silk) forwards;
+  transform: scaleX(1);
+  animation: draw-x 1800ms var(--ease-silk) both;
   animation-delay: var(--delay, 0ms);
 }
 .animate-draw-y {
   transform-origin: center top;
-  transform: scaleY(0);
-  animation: draw-y 2000ms var(--ease-silk) forwards;
+  transform: scaleY(1);
+  animation: draw-y 2000ms var(--ease-silk) both;
   animation-delay: var(--delay, 0ms);
 }
 .animate-drift {
@@ -270,6 +294,20 @@
 .link-underline:hover,
 .link-underline:focus-visible {
   background-size: 100% 1px;
+}
+
+/* Galeria horizontal em movimento contínuo */
+@keyframes clinic-gallery-loop {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.clinic-gallery__track {
+  animation: clinic-gallery-loop 72s linear infinite;
+  will-change: transform;
+}
+.clinic-gallery:hover .clinic-gallery__track {
+  animation-play-state: paused;
 }
 
 /* Dialog nativo */
@@ -360,5 +398,13 @@ details[open] .faq-answer {
   .animate-draw-x,
   .animate-draw-y {
     transform: none;
+  }
+  .clinic-gallery {
+    overflow-x: auto;
+  }
+  .clinic-gallery__track {
+    animation: none !important;
+    transform: none;
+    will-change: auto;
   }
 }

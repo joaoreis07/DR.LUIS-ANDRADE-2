@@ -31,7 +31,7 @@ export function Reveal({
   style,
 }: RevealProps) {
   const ref = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState<boolean | null>(null)
 
   useEffect(() => {
     const node = ref.current
@@ -40,6 +40,7 @@ export function Reveal({
       setVisible(true)
       return
     }
+    setVisible(false)
     const mobile = window.matchMedia('(max-width: 767px)').matches
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -57,7 +58,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      data-visible={visible}
+      data-visible={visible ?? undefined}
       className={cn(variantClass[variant], className)}
       style={{ '--delay': `${delay}ms`, ...style } as CSSProperties}
     >

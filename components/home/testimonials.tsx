@@ -1,6 +1,6 @@
 import { Star } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
-import { contact, testimonials } from '@/lib/site-data'
+import { contact, stats, testimonials } from '@/lib/site-data'
 
 export function Testimonials() {
   return (
@@ -39,27 +39,33 @@ export function Testimonials() {
             </a>
           </Reveal>
         </div>
+
+        <div className="mb-12 grid grid-cols-3 border-y border-border/80 py-5 sm:mb-16 sm:py-7">
+          {stats.map((stat) => (
+            <div key={stat.label} className="px-3 text-center first:pl-0 last:pr-0 sm:px-8">
+              <p className="font-serif text-3xl text-gold-deep sm:text-4xl">{stat.value}</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:text-xs sm:tracking-[0.18em]">{stat.label}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <ul
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:gap-6 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
-        aria-label="Depoimentos de pacientes"
-      >
-        {testimonials.map((item, i) => (
-          <Reveal
-            as="li"
-            key={item.name}
-            delay={i * 80}
-            className="flex w-[84vw] max-w-md shrink-0 snap-start flex-col justify-between gap-8 border border-border bg-background p-7 sm:w-[26rem] sm:p-9"
-          >
-            <blockquote className="font-serif text-xl leading-snug sm:text-[1.4rem]">{`“${item.text}”`}</blockquote>
-            <p className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              <span className="h-px w-6 bg-gold" aria-hidden="true" />
-              {item.name}
-            </p>
-          </Reveal>
-        ))}
-      </ul>
+      <div className="testimonial-marquee mx-auto grid h-[30rem] max-w-7xl grid-cols-1 gap-5 overflow-hidden px-5 sm:px-8 md:grid-cols-2 lg:grid-cols-3" aria-label="Depoimentos de pacientes">
+        {[0, 1, 2].map((column) => {
+          const items = testimonials.filter((_, index) => index % 3 === column)
+          const reverse = column === 1
+          return (
+            <div key={column} className={`testimonial-marquee-track ${reverse ? 'testimonial-marquee-reverse' : ''} ${column === 2 ? 'hidden lg:block' : ''}`}>
+              {[...items, ...items].map((item, index) => (
+                <article key={`${item.name}-${index}`} className="mb-5 flex min-h-40 flex-col justify-between gap-6 border border-border bg-background p-6 sm:p-7">
+                  <blockquote className="font-serif text-lg leading-snug sm:text-xl">“{item.text}”</blockquote>
+                  <p className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-muted-foreground"><span className="h-px w-6 bg-gold" aria-hidden="true" />{item.name}</p>
+                </article>
+              ))}
+            </div>
+          )
+        })}
+      </div>
     </section>
   )
 }

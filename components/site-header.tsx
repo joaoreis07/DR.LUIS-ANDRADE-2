@@ -43,7 +43,9 @@ export function SiteHeader() {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-[var(--ease-silk)]',
-        scrolled || menuOpen ? 'border-b border-border/70 bg-background/90 backdrop-blur-md' : 'bg-transparent',
+        scrolled || menuOpen
+          ? 'border-b border-border/70 bg-background/95 shadow-sm backdrop-blur-md'
+          : 'border-b border-border/70 bg-background/95',
       )}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">

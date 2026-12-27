@@ -22,6 +22,7 @@ export type Video = {
   title: string
   src: string
   poster: string
+  muted?: boolean
 }
 
 export type Procedure = {
@@ -44,11 +45,13 @@ export const doctor = {
   name: 'Dr. Luís Fernando Andrade',
   shortName: 'Dr. Luís Fernando',
   role: 'Cirurgião-dentista',
-  specialty: 'Harmonização orofacial e estética facial',
+  specialty: 'Harmonização orofacial, estética regenerativa e odontologia estética',
   cro: 'CRO-SP 146.862',
-  bio: 'Cirurgião-dentista com mais de 15 anos de experiência na área da saúde e da estética, especialista em harmonização orofacial e estética facial. Já atendeu mais de 2.000 pacientes e hoje também forma outros profissionais, com mentoria em estética avançada.',
-  bioClosing:
-    'O que une quem senta na cadeira dele é a mesma vontade: melhorar sem deixar de parecer com a própria cara.',
+  bio: [
+    'Dr. Luís Fernando Andrade é cirurgião-dentista, com atuação em Harmonização Orofacial, estética regenerativa e odontologia estética. Possui mais de 15 anos de experiência na área da saúde e da estética, com uma trajetória dedicada ao cuidado, à valorização da autoestima e ao bem-estar. Ao longo de sua carreira, já realizou atendimentos a mais de 2.000 pacientes.',
+    'Sua abordagem integra conhecimento científico, experiência clínica, planejamento individualizado e técnicas contemporâneas, priorizando a naturalidade, a segurança e o respeito às características anatômicas de cada paciente.',
+    'Além da atuação clínica, é professor de pós-graduação na área de Harmonização Orofacial, participando da formação e atualização de profissionais.',
+  ],
   philosophy:
     'Mais do que transformar aparência, meu propósito é fazer você se sentir bem consigo mesmo.',
   approach:
@@ -56,9 +59,10 @@ export const doctor = {
   credentials: [
     'Cirurgião-dentista · CRO-SP 146.862',
     'Especialista em harmonização orofacial e estética facial',
+    'Atuação em estética regenerativa e odontologia estética',
     'Mais de 15 anos na área da saúde e estética',
     'Mais de 2.000 pacientes atendidos',
-    'Mentor de profissionais em estética avançada',
+    'Professor de pós-graduação em harmonização orofacial',
   ],
 }
 
@@ -213,7 +217,9 @@ export const procedures: Procedure[] = [
     ],
     cover: portraits.procedureC,
     results: [],
-    videos: [],
+    videos: [
+      { id: 'procedimento-destaque', title: 'Um procedimento na clínica', src: '/videos/procedimentos/ele-gostou-desse-video.mp4', poster: '/images/procedimentos/harmonizacao-orofacial/IMG_1208.PNG' },
+    ],
   },
   {
     slug: 'lentes-em-resina',
@@ -239,7 +245,12 @@ export const procedures: Procedure[] = [
     ],
     cover: p('/images/clinica/consultorio-7.jpg', 'Cadeira odontológica no consultório', 960, 1280),
     results: [],
-    videos: [],
+    videos: [
+      { id: 'lentes-resina-1', title: 'Lentes em resina: resultado', src: '/videos/lentes-em-resina/1FD7AB42-7E44-49DC-ACCC-5523D3AC4E58.mov', poster: '/images/clinica/consultorio-7.jpg', muted: true },
+      { id: 'lentes-resina-2', title: 'Lentes em resina: procedimento', src: '/videos/lentes-em-resina/466b649c28e743acaba7bb00ed8e77a8.mov', poster: '/images/clinica/consultorio-7.jpg', muted: true },
+      { id: 'lentes-resina-3', title: 'Lentes em resina: detalhes do sorriso', src: '/videos/lentes-em-resina/82E9BF5F-9473-4C28-BD21-476C82BE1A12.mov', poster: '/images/clinica/consultorio-7.jpg', muted: true },
+      { id: 'lentes-resina-4', title: 'Lentes em resina: acompanhamento', src: '/videos/lentes-em-resina/f1d74faee071431abc29721dcbd193bb.mov', poster: '/images/clinica/consultorio-7.jpg', muted: true },
+    ],
   },
   {
     slug: 'peelings-quimicos',
@@ -265,7 +276,9 @@ export const procedures: Procedure[] = [
     ],
     cover: p('/images/clinica/consultorio-9.jpg', 'Sala de atendimento do consultório', 960, 1280),
     results: [],
-    videos: [],
+    videos: [
+      { id: 'peeling-drive', title: 'Peeling químico: procedimento e resultado', src: '/videos/peelings-quimicos/copy_F55FE866-F552-463A-AAFE-28C281877D38.mov', poster: '/images/procedimentos/peelings-quimicos/AFC8BFCE-EE6B-4767-87E5-D7F63D9558BD.png', muted: true },
+    ],
   },
 ]
 
@@ -302,7 +315,13 @@ export const mentoria = {
   whatsappMessage:
     'Olá! Sou profissional da área e tenho interesse na Mentoria VIP do Dr. Luís Fernando. Gostaria de saber mais.',
   photos: [] as Photo[],
-  videos: [] as Video[],
+  videos: [
+    { id: 'aula-1', title: 'Aula de pós-graduação', src: '/videos/aulas/v1c044g50000dblnoenog65ih4s7vk00.mp4', poster: '/images/doutor/retrato-azul-sorriso.jpg' },
+    { id: 'aula-2', title: 'Aula de pós-graduação', src: '/videos/aulas/v14044g50000dcaaa9nog65ooi5brs20.mp4', poster: '/images/doutor/retrato-azul-sentado.jpg' },
+    { id: 'mentoria-1', title: 'Mentoria VIP', src: '/videos/mentoria/copy_7C57C974-47AC-47D1-AC49-68A5A31159D1.MOV', poster: '/images/doutor/retrato-azul-sorriso.jpg' },
+    { id: 'mentoria-2', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1559.mov', poster: '/images/doutor/retrato-azul-sentado.jpg' },
+    { id: 'mentoria-3', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1562.mov', poster: '/images/doutor/retrato-azul-perfil.jpg' },
+  ],
 }
 
 export const approachSteps = [
@@ -327,6 +346,8 @@ export const clinicPhotos: (Photo & { caption: string })[] = [
   { ...p('/images/clinica/consultorio-8.jpg', 'Sala clínica com obra de arte e certificados', 960, 1280), caption: 'Sala clínica' },
   { ...p('/images/clinica/consultorio-2.jpg', 'Espaço café do consultório', 1200, 1600), caption: 'Espaço café' },
   { ...p('/images/clinica/consultorio-5.jpg', 'Lavabo com espelho dourado', 960, 1280), caption: 'Lavabo' },
+  { ...p('/images/clinica/consultorio-7.jpg', 'Detalhe de uma sala da clínica', 960, 1280), caption: 'Detalhe da clínica' },
+  { ...p('/images/clinica/consultorio-9.jpg', 'Ambiente clínico do consultório', 960, 1280), caption: 'Ambiente clínico' },
 ]
 
 export const clinicHighlights = [

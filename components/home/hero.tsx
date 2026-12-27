@@ -1,85 +1,59 @@
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { ConsultButton } from '@/components/consult/consult-button'
-import { buttonStyles } from '@/lib/button-styles'
-import { doctor, portraits, stats } from '@/lib/site-data'
+import { doctor, portraits } from '@/lib/site-data'
 
 const d = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
-        <div className="order-2 flex flex-col gap-8 lg:order-1 lg:col-span-7 lg:pr-6">
-          <p className="kicker animate-rise" style={d(500)}>
+    <section aria-labelledby="hero-title" className="relative isolate min-h-[calc(100svh-5rem)] overflow-hidden bg-[#071426] text-[#f8f4ef]">
+      <div className="absolute inset-0 z-0 lg:left-[39%]">
+        <Image
+          src={portraits.mentoria.src}
+          alt={portraits.mentoria.alt}
+          fill
+          priority
+          sizes="(min-width: 1024px) 61vw, 100vw"
+          className="animate-settle origin-top scale-[1.12] -translate-y-[8%] object-cover object-[50%_15%] opacity-100 sm:scale-100 sm:translate-y-0 sm:object-[52%_16%] lg:object-[50%_22%]"
+          style={d(120)}
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,20,38,.52),rgba(7,20,38,.18)_58%,rgba(7,20,38,.04))] lg:bg-[linear-gradient(90deg,#071426_0%,rgba(7,20,38,.9)_12%,rgba(7,20,38,.34)_42%,transparent_72%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#071426_0%,rgba(7,20,38,.94)_22%,rgba(7,20,38,.68)_48%,rgba(7,20,38,.08)_100%)] lg:bg-[linear-gradient(0deg,rgba(7,20,38,.58),transparent_36%)]" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl items-end px-5 pb-14 pt-[20svh] sm:px-8 sm:pb-20 sm:pt-[22svh] lg:items-center lg:pb-24 lg:pt-32">
+        <div className="flex w-full max-w-[690px] flex-col gap-6 sm:gap-7 lg:max-w-[650px]">
+          <p className="kicker animate-rise !text-[#d7b879]" style={d(350)}>
             {`${doctor.role} · ${doctor.cro}`}
           </p>
 
-          <h1 id="hero-title" className="flex flex-col font-serif font-light leading-[0.92] tracking-[-0.01em]">
-            <span className="animate-rise text-2xl italic text-gold-deep sm:text-3xl" style={d(600)}>
-              Dr.
-            </span>
-            <span className="animate-rise text-[3.4rem] sm:text-7xl xl:text-[5.75rem]" style={d(700)}>
-              Luís Fernando
-            </span>
-            <span className="animate-rise text-[3.4rem] sm:text-7xl xl:text-[5.75rem]" style={d(820)}>
-              Andrade
-            </span>
+          <h1 id="hero-title" className="flex max-w-full flex-row flex-wrap items-baseline gap-x-3 font-serif text-[2.8rem] font-light leading-[0.94] tracking-[-0.025em] sm:text-7xl lg:max-w-[11ch] lg:flex-col lg:gap-0 lg:text-[6.2rem]">
+            <span className="animate-rise" style={d(450)}>Dr. Luís Fernando</span>
+            <em className="animate-rise text-[#d7b879]" style={d(560)}>Andrade</em>
           </h1>
 
-          <div className="h-px w-40 bg-gold animate-draw-x" style={d(1000)} aria-hidden="true" />
+          <p className="animate-rise max-w-[29ch] font-serif text-2xl italic leading-snug text-white/85 sm:text-3xl" style={d(850)}>
+            Ciência, precisão e naturalidade.
+          </p>
+          <p className="animate-rise max-w-[48ch] text-base leading-relaxed text-white/75 sm:text-lg" style={d(980)}>
+            Harmonização orofacial, estética regenerativa e odontologia estética com planejamento individualizado.
+          </p>
 
-          <div className="flex flex-col gap-5">
-            <p className="animate-rise font-serif text-2xl italic leading-snug text-balance sm:text-[1.7rem]" style={d(1050)}>
-              Harmonização orofacial e estética facial para melhorar sem deixar de parecer com você.
-            </p>
-            <p className="animate-rise max-w-[52ch] text-base leading-relaxed text-muted-foreground" style={d(1150)}>
-              {doctor.approach} Tudo começa por uma consulta honesta, não pelo procedimento.
-            </p>
-          </div>
-
-          <div className="animate-rise flex flex-col gap-3 sm:flex-row" style={d(1250)}>
-            <ConsultButton />
-            <Link href="#procedimentos" className={buttonStyles.outline}>
-              Ver procedimentos
+          <div className="animate-rise flex flex-col gap-3 pt-1 sm:flex-row" style={d(1120)}>
+            <ConsultButton className="!bg-[#f5f0e9] !text-[#111c2b] hover:!bg-[#d7b879]" />
+            <Link href="#procedimentos" className="group inline-flex h-13 items-center justify-center gap-3 rounded-full border border-white/40 px-7 text-sm tracking-wide text-white transition-all duration-500 hover:border-[#d7b879] hover:bg-white/10">
+              Conheça os procedimentos <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 
-          <dl className="animate-rise grid grid-cols-3 gap-4 border-t border-border pt-6" style={d(1400)}>
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-1">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-serif text-3xl font-light sm:text-4xl">{stat.value}</dd>
-                <dd className="text-xs leading-snug text-muted-foreground sm:text-[13px]">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
+      </div>
 
-        <div className="relative order-1 lg:order-2 lg:col-span-5">
-          <div className="absolute -right-5 top-10 bottom-0 w-[78%] bg-card sm:-right-8 lg:-right-24" aria-hidden="true" />
-          <div className="absolute -left-2 top-0 h-[70%] w-px bg-gold animate-draw-y sm:left-4" style={d(900)} aria-hidden="true" />
-          <div className="relative mx-auto w-[86%] max-w-[480px] sm:w-[70%] lg:w-full">
-            <div className="animate-curtain relative aspect-[3/4] overflow-hidden" style={d(150)}>
-              <Image
-                src={portraits.hero.src || '/placeholder.svg'}
-                alt={portraits.hero.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 520px, 86vw"
-                className="animate-settle object-cover object-[50%_20%]"
-                style={d(150)}
-              />
-            </div>
-            <p
-              className="animate-rise absolute -right-3 bottom-8 origin-bottom-right -rotate-90 translate-x-full text-[11px] uppercase tracking-[0.3em] text-muted-foreground sm:-right-6"
-              style={d(1500)}
-            >
-              Jardim Paulista · São Paulo
-            </p>
-          </div>
-        </div>
+      <div className="absolute bottom-0 left-5 hidden items-center gap-4 pb-7 text-[10px] uppercase tracking-[0.3em] text-white/60 sm:left-8 lg:flex">
+        <span className="h-10 w-px bg-[#d7b879]" /> Role para conhecer
       </div>
     </section>
   )

@@ -131,7 +131,7 @@ export default function MentoriaPage() {
                 Vídeos da mentoria
               </h2>
             </Reveal>
-            <VideoGallery videos={mentoria.videos} />
+            <VideoGallery videos={mentoria.videos} forceMuted={false} />
           </div>
         </section>
       )}

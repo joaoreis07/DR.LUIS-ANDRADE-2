@@ -18,7 +18,7 @@ export function About() {
           </Reveal>
           <Reveal
             variant="image"
-            delay={300}
+            delay={650}
             className="absolute -bottom-10 right-0 aspect-[3/4] w-[44%] overflow-hidden border-8 border-background sm:w-[36%] lg:w-[42%]"
           >
             <Image
@@ -33,24 +33,16 @@ export function About() {
 
         <div className="flex flex-col justify-center gap-8 pt-6 lg:col-span-6 lg:pl-8">
           <Reveal>
-            <p className="kicker">O doutor</p>
+            <p className="kicker">Apresentação profissional</p>
           </Reveal>
           <Reveal delay={100}>
             <h2 id="sobre-title" className="font-serif text-4xl font-light leading-[1.05] text-balance sm:text-5xl lg:text-6xl">
-              Um rosto de cada vez, <em className="text-gold-deep">com a mesma atenção.</em>
+              Conhecimento, experiência e cuidado individualizado.
             </h2>
           </Reveal>
           <Reveal delay={200} className="flex flex-col gap-4 text-base leading-relaxed text-muted-foreground">
-            <p>{doctor.bio}</p>
-            <p className="text-foreground">{doctor.bioClosing}</p>
-          </Reveal>
-
-          <Reveal delay={300} as="ul" className="flex flex-col">
-            {doctor.credentials.map((item) => (
-              <li key={item} className="flex items-center gap-4 border-b border-border py-3.5 text-[15px]">
-                <span className="size-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
-                {item}
-              </li>
+            {doctor.bio.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </Reveal>
 

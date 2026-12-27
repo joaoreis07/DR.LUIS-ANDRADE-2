@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: '%s · Dr. Luís Fernando Andrade',
   },
   description:
-    'Harmonização orofacial, Blefaro Peel, preenchimento labial, lentes em resina e peelings químicos com o Dr. Luís Fernando Andrade, no Jardim Paulista, próximo à Avenida Paulista. Tudo começa por uma consulta.',
+    'Ciência, precisão e naturalidade. Harmonização orofacial, estética regenerativa e odontologia estética com planejamento individualizado. Blefaro Peel, preenchimento labial, lentes em resina e peelings químicos com o Dr. Luís Fernando Andrade, no Jardim Paulista, São Paulo.',
   openGraph: {
     title: 'Dr. Luís Fernando Andrade · Estética facial com naturalidade',
     description:
