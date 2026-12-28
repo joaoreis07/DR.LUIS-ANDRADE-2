@@ -39,7 +39,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
   const hasResults = results.length > 0
   const stackedResults = slug === 'blefaro-peel' || slug === 'preenchimento-labial'
   const photos = procedurePhotos[slug] ?? []
-  const cover = !hasResults && photos.length ? photos[0] : procedure.cover
+  const cover = slug === 'peelings-quimicos' ? procedure.cover : !hasResults && photos.length ? photos[0] : procedure.cover
 
   return (
     <article>
@@ -179,7 +179,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
             <h2 id="galeria-title" className="mb-10 font-serif text-4xl font-light sm:text-5xl">
               { `Galeria · ${procedure.name}` }
             </h2>
-            <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mx-auto grid max-w-3xl grid-cols-1 items-start gap-8 sm:gap-10">
               {photos.map((photo, i) => (
                 <figure key={photo.src} className="flex flex-col gap-3">
                     <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir foto ${i + 1} de ${procedure.name}`} className="relative block aspect-[4/3] w-full overflow-hidden bg-card">
