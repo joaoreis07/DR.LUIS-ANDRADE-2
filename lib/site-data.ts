@@ -247,10 +247,10 @@ export const procedures: Procedure[] = [
     cover: p('/images/clinica/consultorio-7.jpg', 'Cadeira odontológica no consultório', 960, 1280),
     results: [],
     videos: [
-      { id: 'lentes-resina-1', title: 'Lentes em resina: resultado', src: '/videos/lentes-em-resina/1FD7AB42-7E44-49DC-ACCC-5523D3AC4E58.mov', poster: '/images/clinica/consultorio-7.jpg', muted: true },
-      { id: 'lentes-resina-2', title: 'Lentes em resina: procedimento', src: '/videos/lentes-em-resina/466b649c28e743acaba7bb00ed8e77a8.mov', poster: '/images/clinica/consultorio-7.jpg', muted: true },
-      { id: 'lentes-resina-3', title: 'Lentes em resina: detalhes do sorriso', src: '/videos/lentes-em-resina/82E9BF5F-9473-4C28-BD21-476C82BE1A12.mov', poster: '/images/clinica/consultorio-7.jpg', muted: true },
-      { id: 'lentes-resina-4', title: 'Lentes em resina: acompanhamento', src: '/videos/lentes-em-resina/f1d74faee071431abc29721dcbd193bb.mov', poster: '/images/clinica/consultorio-7.jpg', muted: true },
+      { id: 'lentes-resina-1', title: 'Lentes em resina: resultado', src: '/videos/lentes-em-resina/1FD7AB42-7E44-49DC-ACCC-5523D3AC4E58.mov', muted: true },
+      { id: 'lentes-resina-2', title: 'Lentes em resina: procedimento', src: '/videos/lentes-em-resina/466b649c28e743acaba7bb00ed8e77a8.mov', muted: true },
+      { id: 'lentes-resina-3', title: 'Lentes em resina: detalhes do sorriso', src: '/videos/lentes-em-resina/82E9BF5F-9473-4C28-BD21-476C82BE1A12.mov', muted: true },
+      { id: 'lentes-resina-4', title: 'Lentes em resina: acompanhamento', src: '/videos/lentes-em-resina/f1d74faee071431abc29721dcbd193bb.mov', muted: true },
     ],
   },
   {
