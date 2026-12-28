@@ -165,7 +165,9 @@ export const procedures: Procedure[] = [
       pair('blefaro-peel', 3, 'Caso 03', 'Região dos olhos', [1304, 575], [1304, 586]),
       pair('blefaro-peel', 4, 'Caso 04', 'Região dos olhos', [1304, 562], [1304, 562]),
     ],
-    videos: [],
+    videos: [
+      { id: 'blefaro-peel-video', title: 'Blefaro Peel: procedimento', src: '/videos/procedimentos/IMG_3848.MOV', muted: true },
+    ],
   },
   {
     slug: 'preenchimento-labial',
@@ -194,7 +196,9 @@ export const procedures: Procedure[] = [
       pair('preenchimento-labial', 1, 'Caso 01', 'Lábios', [1399, 666], [1402, 668]),
       pair('preenchimento-labial', 2, 'Caso 02', 'Lábios', [1466, 698], [1470, 700]),
     ],
-    videos: [],
+    videos: [
+      { id: 'preenchimento-labial-video', title: 'Preenchimento labial: procedimento', src: '/videos/procedimentos/006722f38c0e4f0b8911ab144d4c5d26.mov', muted: true },
+    ],
   },
   {
     slug: 'harmonizacao-orofacial',
@@ -253,6 +257,7 @@ export const procedures: Procedure[] = [
       { id: 'lentes-resina-2', title: 'Lentes em resina: procedimento', src: '/videos/lentes-em-resina/466b649c28e743acaba7bb00ed8e77a8.mov', muted: true },
       { id: 'lentes-resina-3', title: 'Lentes em resina: detalhes do sorriso', src: '/videos/lentes-em-resina/82E9BF5F-9473-4C28-BD21-476C82BE1A12.mov', muted: true },
       { id: 'lentes-resina-4', title: 'Lentes em resina: acompanhamento', src: '/videos/lentes-em-resina/f1d74faee071431abc29721dcbd193bb.mov', muted: true },
+      { id: 'lentes-resina-zip', title: 'Lentes em resina: procedimento na clínica', src: '/videos/procedimentos/49dd523fcad84942a7fb9a1a311b1d42.mov', muted: true },
     ],
   },
   {
@@ -281,6 +286,7 @@ export const procedures: Procedure[] = [
     results: [],
     videos: [
       { id: 'peeling-drive', title: 'Peeling químico: procedimento e resultado', src: '/videos/peelings-quimicos/copy_F55FE866-F552-463A-AAFE-28C281877D38.mov', poster: '/images/procedimentos/peelings-quimicos/966417475_2283906289194916_4822198902968057962_n.webp', muted: true },
+      { id: 'peeling-zip', title: 'Peeling químico: procedimento na clínica', src: '/videos/procedimentos/IMG_1492.mov', muted: true },
     ],
   },
 ]
