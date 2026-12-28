@@ -182,8 +182,8 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
             <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {photos.map((photo, i) => (
                 <figure key={photo.src} className="flex flex-col gap-3">
-                    <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir foto ${i + 1} de ${procedure.name}`} className="relative block h-64 w-full overflow-hidden bg-card sm:h-72">
-                      <Image src={photo.src} alt={`${photo.alt} · foto ${i + 1}`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" />
+                    <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir foto ${i + 1} de ${procedure.name}`} className="relative block aspect-[4/3] w-full overflow-hidden bg-card">
+                      <Image src={photo.src} alt={`${photo.alt} · foto ${i + 1}`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   </a>
                   <figcaption className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Foto {i + 1}</figcaption>
                 </figure>

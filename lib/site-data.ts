@@ -276,7 +276,7 @@ export const procedures: Procedure[] = [
       'Orientação de cuidados antes e depois',
       'Acompanhamento do processo',
     ],
-    cover: p('/images/clinica/consultorio-9.jpg', 'Sala de atendimento do consultório', 960, 1280),
+    cover: p('/images/resultados/peelings-quimicos/caso-1-depois.jpg', 'Resultado de peeling químico na região dos olhos', 1584, 792),
     results: [
       pair('peelings-quimicos', 1, 'Caso 01', 'Região dos olhos', [1584, 802], [1584, 792]),
     ],

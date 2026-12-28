@@ -12,6 +12,7 @@ export const procedurePhotos: Record<string, Photo[]> = {
     {"src":"/images/procedimentos/harmonizacao-orofacial/IMG_1208.PNG","alt":"Foto de Harmonização orofacial","width":1290,"height":1182},
     {"src":"/images/procedimentos/harmonizacao-orofacial/IMG_1209.PNG","alt":"Foto de Harmonização orofacial","width":1290,"height":1162},
     {"src":"/images/procedimentos/harmonizacao-orofacial/IMG_1377.PNG","alt":"Foto de Harmonização orofacial","width":1290,"height":1033},
+    {"src":"/images/procedimentos/harmonizacao-orofacial/caso-06-antes-e-depois.png","alt":"Antes e depois de harmonização orofacial, comparação frontal do rosto","width":1254,"height":1254},
   ],
   "lentes-em-resina": [
     {"src":"/images/procedimentos/lentes-em-resina/968909382_1026927613298195_5138255178811617848_n.webp","alt":"Foto de Lentes em resina","width":1408,"height":1728},
@@ -27,6 +28,7 @@ export const procedurePhotos: Record<string, Photo[]> = {
     {"src":"/images/procedimentos/peelings-quimicos/971499875_1487212656316465_2650929818705898754_n.webp","alt":"Foto de Peelings químicos","width":1600,"height":1600},
     {"src":"/images/procedimentos/peelings-quimicos/981657792_1698243801980616_7279593837670215287_n.webp","alt":"Foto de Peelings químicos","width":1536,"height":1488},
     {"src":"/images/procedimentos/peelings-quimicos/AFC8BFCE-EE6B-4767-87E5-D7F63D9558BD.png","alt":"Foto de Peelings químicos","width":1254,"height":1254},
+    {"src":"/images/procedimentos/peelings-quimicos/caso-06-antes-e-depois.webp","alt":"Antes e depois de peeling químico na região dos olhos e maçãs do rosto","width":1584,"height":1616},
   ],
   "preenchimento-labial": [
     {"src":"/images/procedimentos/preenchimento-labial/IMG_7405.PNG","alt":"Foto de Preenchimento labial","width":896,"height":1200},
