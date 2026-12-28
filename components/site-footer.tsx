@@ -11,7 +11,7 @@ export function SiteFooter() {
             <span className="font-serif text-3xl">Luís Fernando Andrade</span>
           </p>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            {`${doctor.role} · ${doctor.specialty}`}
+            Harmonização Orofacial · Estética Dental
           </p>
           <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
             {`${doctor.cro} · Responsável técnico: ${doctor.name}`}
