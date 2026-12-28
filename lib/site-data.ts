@@ -317,11 +317,11 @@ export const mentoria = {
     'Olá! Sou profissional da área e tenho interesse na Mentoria VIP do Dr. Luís Fernando. Gostaria de saber mais.',
   photos: [] as Photo[],
   videos: [
-    { id: 'aula-1', title: 'Aula de pós-graduação', src: '/videos/aulas/v1c044g50000dblnoenog65ih4s7vk00.mp4' },
-    { id: 'aula-2', title: 'Aula de pós-graduação', src: '/videos/aulas/v14044g50000dcaaa9nog65ooi5brs20.mp4' },
-    { id: 'mentoria-1', title: 'Mentoria VIP', src: '/videos/mentoria/copy_7C57C974-47AC-47D1-AC49-68A5A31159D1.MOV' },
-    { id: 'mentoria-2', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1559.mov' },
-    { id: 'mentoria-3', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1562.mov' },
+    { id: 'aula-1', title: 'Aula de pós-graduação', src: '/videos/aulas/v1c044g50000dblnoenog65ih4s7vk00.mp4', poster: '/images/mentoria/video-covers/aula-pos-graduacao-01.jpg' },
+    { id: 'aula-2', title: 'Aula de pós-graduação', src: '/videos/aulas/v14044g50000dcaaa9nog65ooi5brs20.mp4', poster: '/images/mentoria/video-covers/aula-pos-graduacao-02.jpg' },
+    { id: 'mentoria-1', title: 'Mentoria VIP', src: '/videos/mentoria/copy_7C57C974-47AC-47D1-AC49-68A5A31159D1.MOV', poster: '/images/mentoria/video-covers/mentoria-procedimento.jpg' },
+    { id: 'mentoria-2', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1559.mov', poster: '/images/mentoria/video-covers/mentoria-clinica.jpg' },
+    { id: 'mentoria-3', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1562.mov', poster: '/images/mentoria/video-covers/depoimento-mentoria.jpg' },
   ],
 }
 
