@@ -55,10 +55,7 @@ export function BeforeAfter({ pair, priority = false, compact = false }: { pair:
     setDragging(false)
   }
 
-  const sourceRatio = pair.before.width / pair.before.height
-  // Em cards compactos, pares verticais ficavam minúsculos dentro de um
-  // contêiner largo. Um enquadramento 4:3 dá mais presença sem estourar a página.
-  const ratio = compact && sourceRatio < 0.85 ? 4 / 3 : sourceRatio
+  const ratio = pair.before.width / pair.before.height
   const smooth = animating && !dragging
 
   return (
@@ -68,7 +65,7 @@ export function BeforeAfter({ pair, priority = false, compact = false }: { pair:
         'group/compare relative w-full select-none overflow-hidden bg-card touch-pan-y',
         dragging ? 'cursor-grabbing' : 'cursor-ew-resize',
       )}
-      style={{ aspectRatio: ratio, ...(compact ? { maxWidth: '100%', marginInline: 'auto' } : {}) }}
+      style={{ aspectRatio: ratio, ...(compact ? { maxWidth: `min(100%, ${Math.min(600, 280 * ratio)}px)`, marginInline: 'auto' } : {}) }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

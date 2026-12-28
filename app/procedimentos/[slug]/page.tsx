@@ -39,7 +39,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
   const hasResults = results.length > 0
   const stackedResults = slug === 'blefaro-peel' || slug === 'preenchimento-labial'
   const photos = procedurePhotos[slug] ?? []
-  const cover = slug === 'peelings-quimicos' ? procedure.cover : !hasResults && photos.length ? photos[0] : procedure.cover
+  const cover = slug === 'peelings-quimicos' || slug === 'harmonizacao-orofacial' ? procedure.cover : !hasResults && photos.length ? photos[0] : procedure.cover
 
   return (
     <article>
