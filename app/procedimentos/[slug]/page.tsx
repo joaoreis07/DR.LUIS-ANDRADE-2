@@ -80,7 +80,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
           <div className="relative lg:col-span-5">
             <div className="pointer-events-none absolute -right-5 bottom-0 top-12 w-3/4 bg-card sm:-right-8 lg:-right-24" aria-hidden="true" />
             <div
-              className={`animate-curtain relative mx-auto w-full overflow-hidden bg-card ${hasResults || slug === 'peelings-quimicos' ? 'aspect-[2/1]' : photos.length ? 'aspect-square' : 'aspect-[3/4] sm:w-[60%] lg:w-full'}`}
+              className={`animate-curtain relative mx-auto w-full overflow-hidden bg-card ${hasResults ? 'aspect-[2/1]' : photos.length ? 'aspect-square' : 'aspect-[3/4] sm:w-[60%] lg:w-full'}`}
               style={d(150)}
             >
               <Image
@@ -89,7 +89,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                 fill
                 priority
                 sizes="(min-width: 1024px) 440px, 80vw"
-                className={cover.width / cover.height > 2 ? 'object-cover' : hasResults || photos.length ? 'object-contain' : 'animate-settle object-cover object-[50%_20%]'}
+                className={cover.width / cover.height >= 2 ? 'object-cover' : hasResults || photos.length ? 'object-contain' : 'animate-settle object-cover object-[50%_20%]'}
               />
             </div>
             {hasResults && (
@@ -183,7 +183,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
               {photos.map((photo, i) => (
                 <figure key={photo.src} className="flex flex-col gap-3">
                     <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir foto ${i + 1} de ${procedure.name}`} className="relative block h-64 w-full overflow-hidden bg-card sm:h-72">
-                      <Image src={photo.src} alt={`${photo.alt} · foto ${i + 1}`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={photo.width / photo.height > 2 ? 'object-cover' : 'object-contain'} />
+                      <Image src={photo.src} alt={`${photo.alt} · foto ${i + 1}`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={photo.width / photo.height >= 2 ? 'object-cover' : 'object-contain'} />
                   </a>
                   <figcaption className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Foto {i + 1}</figcaption>
                 </figure>
