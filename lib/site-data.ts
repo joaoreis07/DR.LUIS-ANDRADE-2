@@ -219,7 +219,7 @@ export const procedures: Procedure[] = [
     cover: p('/images/procedimentos/harmonizacao-orofacial/caso-06-antes-e-depois.png', 'Antes e depois de harmonização orofacial, comparação frontal do rosto', 1254, 1254),
     results: [],
     videos: [
-      { id: 'procedimento-destaque', title: 'Um procedimento na clínica', src: '/videos/procedimentos/ele-gostou-desse-video.mp4', poster: '/images/procedimentos/harmonizacao-orofacial/IMG_1208.PNG', muted: false },
+      { id: 'procedimento-destaque', title: 'Um procedimento na clínica', src: '/videos/procedimentos/ele-gostou-desse-video.mp4', muted: false },
     ],
   },
   {
