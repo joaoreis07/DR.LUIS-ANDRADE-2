@@ -113,6 +113,7 @@ export const portraits = {
   mentoria: p('/images/doutor/retrato-azul-sorriso.jpg', 'Dr. Luís Fernando Andrade de blazer azul, sorrindo', 1800, 2700),
   mentoriaAlt: p('/images/mentoria/mentoria-clinica-doutor.jpg', 'Dr. Luís Fernando orientando profissionais durante um procedimento na clínica', 1800, 2400),
   mentoriaFeature: p('/images/mentoria/mentoria-clinica-doutor.jpg', 'Dr. Luís Fernando orientando profissionais durante um procedimento na clínica', 1800, 2400),
+  mentoriaOther: p('/images/doutor/retrato-azul-sentado.jpg', 'Dr. Luís Fernando Andrade de blazer azul, sentado', 1800, 2532),
   contact: p('/images/doutor/retrato-branco-poltrona.jpg', 'Dr. Luís Fernando Andrade sentado em uma poltrona', 1800, 2648),
   procedureA: p('/images/doutor/retrato-azul-perfil.jpg', 'Dr. Luís Fernando Andrade de perfil', 1800, 2700),
   procedureB: p('/images/doutor/retrato-azul-olhar.jpg', 'Dr. Luís Fernando Andrade olhando para baixo', 1800, 2634),

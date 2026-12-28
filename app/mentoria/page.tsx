@@ -86,8 +86,8 @@ export default function MentoriaPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12">
           <Reveal variant="image" className="relative aspect-[3/4] overflow-hidden lg:col-span-5">
             <Image
-              src={portraits.mentoria.src || '/placeholder.svg'}
-              alt={portraits.mentoria.alt}
+              src={portraits.mentoriaOther.src || '/placeholder.svg'}
+              alt={portraits.mentoriaOther.alt}
               fill
               sizes="(min-width: 1024px) 440px, 100vw"
               className="object-cover object-[50%_20%]"
