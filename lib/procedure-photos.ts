@@ -22,6 +22,12 @@ export const procedurePhotos: Record<string, Photo[]> = {
     {"src":"/images/procedimentos/lentes-em-resina/976008237_2357197681680927_1763178591178659427_n.webp","alt":"Foto de Lentes em resina","width":1536,"height":1488},
     {"src":"/images/procedimentos/lentes-em-resina/981860954_1041892955643830_4944458369099792139_n.webp","alt":"Foto de Lentes em resina","width":1536,"height":1488},
   ],
+  "microagulhamento": [
+    {"src":"/images/procedimentos/microagulhamento/caso-02-acne.webp","alt":"Antes e depois de microagulhamento em pele com marcas de acne","width":1536,"height":1488},
+    {"src":"/images/procedimentos/microagulhamento/caso-03-cicatrizes.webp","alt":"Antes e depois de microagulhamento em pele com cicatrizes de acne","width":1536,"height":1488},
+    {"src":"/images/procedimentos/microagulhamento/caso-04-perfil.webp","alt":"Antes e depois de microagulhamento na região do rosto","width":1536,"height":1488},
+    {"src":"/images/procedimentos/microagulhamento/caso-01-olhos.webp","alt":"Antes e depois de microagulhamento na região dos olhos","width":1536,"height":1440},
+  ],
   "peelings-quimicos": [
     {"src":"/images/procedimentos/peelings-quimicos/966417475_2283906289194916_4822198902968057962_n.webp","alt":"Foto de Peelings químicos","width":1600,"height":1600},
     {"src":"/images/procedimentos/peelings-quimicos/970771844_1472768781173827_3237187853873427802_n.webp","alt":"Foto de Peelings químicos","width":1600,"height":1600},

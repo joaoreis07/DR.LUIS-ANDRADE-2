@@ -261,6 +261,34 @@ export const procedures: Procedure[] = [
     ],
   },
   {
+    slug: 'microagulhamento',
+    name: 'Microagulhamento',
+    short: 'Renovação celular e estímulo ao colágeno para cuidar da qualidade da pele.',
+    headline: 'Pele renovada,',
+    headlineAccent: 'com estímulo ao colágeno.',
+    intro:
+      'Procedimento que estimula a renovação celular e a produção de colágeno, podendo ser associado a ativos como PDRN e Exossomos. Indicado para melhorar a textura, uniformidade, firmeza e qualidade da pele, além de auxiliar no tratamento de cicatrizes de acne, poros dilatados e linhas finas.',
+    forWhom: [
+      'Busca melhorar a textura e a uniformidade da pele',
+      'Quer cuidar da firmeza e da qualidade da pele',
+      'Tem cicatrizes de acne, poros dilatados ou linhas finas',
+    ],
+    approachTitle: 'Cada pele pede uma avaliação e um plano individual.',
+    approach:
+      'A indicação considera as características da sua pele e o que você deseja cuidar. A possibilidade de associar ativos como PDRN e Exossomos é avaliada na consulta.',
+    expect: [
+      'Estímulo à renovação celular e à produção de colágeno',
+      'Possibilidade de associação com PDRN e Exossomos',
+      'Cuidado com textura, uniformidade, firmeza e qualidade da pele',
+      'Avaliação individual de cicatrizes, poros e linhas finas',
+    ],
+    cover: p('/images/procedimentos/microagulhamento/caso-02-acne.webp', 'Antes e depois de microagulhamento em pele com cicatrizes de acne', 1536, 1488),
+    results: [],
+    videos: [
+      { id: 'microagulhamento-procedimento', title: 'Microagulhamento: procedimento', src: '/videos/procedimentos/microagulhamento/IMG_2645.MOV', poster: '/images/procedimentos/microagulhamento/caso-02-acne.webp', muted: true },
+    ],
+  },
+  {
     slug: 'peelings-quimicos',
     name: 'Peelings químicos',
     short: 'Renovação da pele com indicação individual.',
