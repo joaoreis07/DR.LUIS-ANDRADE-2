@@ -20,7 +20,7 @@ const items = [
     photo: item.slug === 'preenchimento-labial'
       ? { src: '/images/procedimentos/preenchimento-labial/previa-hidratacao.png', alt: 'Comparação antes e depois do preenchimento labial', width: 1128, height: 520 }
       : procedurePhotos[item.slug]?.[0] ?? item.cover,
-    tag: item.results.length > 0 ? 'Com resultados' : procedurePhotos[item.slug]?.length ? 'Com fotos' : undefined,
+    tag: 'Com fotos',
     highlight: false,
   })),
   {

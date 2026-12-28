@@ -44,6 +44,9 @@ export function SiteFooter() {
           <a href={contact.instagram} target="_blank" rel="noopener noreferrer" className="link-underline self-start pb-0.5">
             {`Instagram ${contact.instagramHandle}`}
           </a>
+          <a href={contact.facebook} target="_blank" rel="noopener noreferrer" className="link-underline self-start pb-0.5">
+            {`Facebook ${contact.instagramHandle}`}
+          </a>
           <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline self-start pb-0.5 leading-relaxed">
             {`${contact.address}, ${contact.district}`}
           </a>

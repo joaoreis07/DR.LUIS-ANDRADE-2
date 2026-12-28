@@ -21,7 +21,7 @@ export type Video = {
   id: string
   title: string
   src: string
-  poster: string
+  poster?: string
   muted?: boolean
 }
 
@@ -71,6 +71,7 @@ export const contact = {
   phoneDisplay: '(11) 96351-9834',
   instagram: 'https://www.instagram.com/dr.luisfandrade',
   instagramHandle: '@dr.luisfandrade',
+  facebook: 'https://www.facebook.com/dr.luisfandrade',
   address: 'Av. Brigadeiro Luís Antônio, 2466, cj. 32',
   district: 'Jardim Paulista · São Paulo/SP',
   locationNote: 'Próximo à Avenida Paulista',
@@ -218,7 +219,7 @@ export const procedures: Procedure[] = [
     cover: p('/images/procedimentos/harmonizacao-orofacial/caso-06-antes-e-depois.png', 'Antes e depois de harmonização orofacial, comparação frontal do rosto', 1254, 1254),
     results: [],
     videos: [
-      { id: 'procedimento-destaque', title: 'Um procedimento na clínica', src: '/videos/procedimentos/ele-gostou-desse-video.mp4', poster: '/images/procedimentos/harmonizacao-orofacial/IMG_1208.PNG' },
+      { id: 'procedimento-destaque', title: 'Um procedimento na clínica', src: '/videos/procedimentos/ele-gostou-desse-video.mp4', poster: '/images/procedimentos/harmonizacao-orofacial/IMG_1208.PNG', muted: false },
     ],
   },
   {
@@ -316,11 +317,11 @@ export const mentoria = {
     'Olá! Sou profissional da área e tenho interesse na Mentoria VIP do Dr. Luís Fernando. Gostaria de saber mais.',
   photos: [] as Photo[],
   videos: [
-    { id: 'aula-1', title: 'Aula de pós-graduação', src: '/videos/aulas/v1c044g50000dblnoenog65ih4s7vk00.mp4', poster: '/images/doutor/retrato-azul-sorriso.jpg' },
-    { id: 'aula-2', title: 'Aula de pós-graduação', src: '/videos/aulas/v14044g50000dcaaa9nog65ooi5brs20.mp4', poster: '/images/doutor/retrato-azul-sentado.jpg' },
-    { id: 'mentoria-1', title: 'Mentoria VIP', src: '/videos/mentoria/copy_7C57C974-47AC-47D1-AC49-68A5A31159D1.MOV', poster: '/images/doutor/retrato-azul-sorriso.jpg' },
-    { id: 'mentoria-2', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1559.mov', poster: '/images/doutor/retrato-azul-sentado.jpg' },
-    { id: 'mentoria-3', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1562.mov', poster: '/images/doutor/retrato-azul-perfil.jpg' },
+    { id: 'aula-1', title: 'Aula de pós-graduação', src: '/videos/aulas/v1c044g50000dblnoenog65ih4s7vk00.mp4' },
+    { id: 'aula-2', title: 'Aula de pós-graduação', src: '/videos/aulas/v14044g50000dcaaa9nog65ooi5brs20.mp4' },
+    { id: 'mentoria-1', title: 'Mentoria VIP', src: '/videos/mentoria/copy_7C57C974-47AC-47D1-AC49-68A5A31159D1.MOV' },
+    { id: 'mentoria-2', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1559.mov' },
+    { id: 'mentoria-3', title: 'Mentoria VIP', src: '/videos/mentoria/IMG_1562.mov' },
   ],
 }
 

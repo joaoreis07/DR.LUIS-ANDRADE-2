@@ -48,6 +48,14 @@ export function ContactCta() {
               </dd>
             </div>
             <div className="flex flex-col gap-1">
+              <dt className="text-xs uppercase tracking-[0.2em] text-gold-deep">Facebook</dt>
+              <dd>
+                <a href={contact.facebook} target="_blank" rel="noopener noreferrer" className="link-underline pb-0.5">
+                  {contact.instagramHandle}
+                </a>
+              </dd>
+            </div>
+            <div className="flex flex-col gap-1">
               <dt className="text-xs uppercase tracking-[0.2em] text-gold-deep">Atendimento</dt>
               <dd className="leading-relaxed">Seg. a sex., 9h às 19h · Sáb., 9h às 13h</dd>
             </div>
