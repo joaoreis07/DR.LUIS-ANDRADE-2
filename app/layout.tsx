@@ -23,7 +23,7 @@ const jost = Jost({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Dr. Luís Fernando Andrade · Harmonização orofacial e estética facial · São Paulo',
+    default: 'Dr. Luís Fernando Andrade · Harmonização Orofacial · Estética Dental',
     template: '%s · Dr. Luís Fernando Andrade',
   },
   description:
