@@ -139,7 +139,7 @@ export const procedures: Procedure[] = [
     headline: 'Um olhar mais leve,',
     headlineAccent: 'sem cirurgia e sem corte.',
     intro:
-      'Você dorme bem e mesmo assim o espelho mostra um olhar pesado, com a pálpebra mais caída e a pele fina e marcada ao redor dos olhos. Maquiagem disfarça, mas não resolve.',
+      'O Blefaro Peel é um tratamento que ajuda a renovar a pele ao redor dos olhos, suavizando rugas finas, melhorando a textura e reduzindo sinais de envelhecimento. O resultado é uma pele com aparência mais uniforme, firme e revitalizada, valorizando a naturalidade do olhar.',
     forWhom: [
       'Olhar cansado mesmo descansada',
       'Pálpebra pesada ou caída',
@@ -216,7 +216,9 @@ export const procedures: Procedure[] = [
       'Acompanhamento depois do procedimento',
     ],
     cover: portraits.procedureC,
-    results: [],
+    results: [
+      pair('harmonizacao-orofacial', 1, 'Caso 01', 'Face', [628, 1254], [606, 1254]),
+    ],
     videos: [
       { id: 'procedimento-destaque', title: 'Um procedimento na clínica', src: '/videos/procedimentos/ele-gostou-desse-video.mp4', poster: '/images/procedimentos/harmonizacao-orofacial/IMG_1208.PNG' },
     ],
@@ -275,7 +277,9 @@ export const procedures: Procedure[] = [
       'Acompanhamento do processo',
     ],
     cover: p('/images/clinica/consultorio-9.jpg', 'Sala de atendimento do consultório', 960, 1280),
-    results: [],
+    results: [
+      pair('peelings-quimicos', 1, 'Caso 01', 'Região dos olhos', [1584, 802], [1584, 792]),
+    ],
     videos: [
       { id: 'peeling-drive', title: 'Peeling químico: procedimento e resultado', src: '/videos/peelings-quimicos/copy_F55FE866-F552-463A-AAFE-28C281877D38.mov', poster: '/images/procedimentos/peelings-quimicos/AFC8BFCE-EE6B-4767-87E5-D7F63D9558BD.png', muted: true },
     ],
@@ -292,7 +296,7 @@ export const mentoria = {
   headline: 'Estética avançada,',
   headlineAccent: 'ensinada por quem pratica.',
   intro:
-    'Além de atender pacientes, o Dr. Luís Fernando forma outros profissionais com mentoria em estética avançada. A mesma filosofia do consultório: técnica, critério e naturalidade.',
+    'Além da atuação clínica, o Dr. Luís Fernando compartilha sua experiência e conhecimento com outros profissionais por meio de mentorias em estética avançada. Uma oportunidade de aprimorar técnicas, desenvolver habilidades e aperfeiçoar o olhar clínico, sempre com foco em ciência, segurança e naturalidade.',
   forWhom: [
     'Profissionais da saúde que atuam ou querem atuar com estética facial',
     'Quem busca aprofundar técnica com acompanhamento próximo',
@@ -386,7 +390,7 @@ export const testimonials = [
 
 export const faq = [
   {
-    q: 'Por que fazer esses procedimentos com um dentista?',
+    q: 'Por que fazer esses procedimentos com um Cirurgião Dentista?',
     a: 'Harmonização orofacial é especialidade reconhecida do cirurgião-dentista, focada nas proporções da face e da boca. O Dr. Luís Fernando é especialista na área e ainda forma outros profissionais nela.',
   },
   {

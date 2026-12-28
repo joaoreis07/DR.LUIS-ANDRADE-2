@@ -13,7 +13,7 @@ export function Testimonials() {
             </Reveal>
             <Reveal delay={100}>
               <h2 id="depoimentos-title" className="font-serif text-4xl font-light leading-[1.05] text-balance sm:text-5xl">
-                Cuidada, <em className="text-gold-deep">não vendida.</em>
+                Quem confia, <em className="text-gold-deep">indica.</em>
               </h2>
             </Reveal>
           </div>
