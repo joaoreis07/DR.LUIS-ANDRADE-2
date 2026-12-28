@@ -14,8 +14,8 @@ export function MentoriaHighlight() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <Reveal variant="image" className="relative aspect-[3/4] overflow-hidden lg:col-span-5">
           <Image
-            src={portraits.mentoria.src || '/placeholder.svg'}
-            alt={portraits.mentoria.alt}
+            src={portraits.mentoriaFeature.src || '/placeholder.svg'}
+            alt={portraits.mentoriaFeature.alt}
             fill
             sizes="(min-width: 1024px) 460px, 100vw"
             className="animate-drift object-cover object-[50%_20%]"

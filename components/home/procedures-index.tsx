@@ -30,7 +30,7 @@ const items = [
     headline: mentoria.headline,
     description: mentoria.intro,
     approach: 'Formação em estética avançada',
-    photo: portraits.mentoria,
+    photo: portraits.mentoriaFeature,
     tag: mentoria.kicker,
     highlight: true,
   },
