@@ -275,7 +275,7 @@ export const procedures: Procedure[] = [
     ],
     approachTitle: 'Sua pele avaliada antes de qualquer indicação.',
     approach:
-      'O Dr. Luís Fernando consulta sua pele, explica as opções e orienta o preparo e os cuidados posteriores. Tempo de recuperação e resultados variam conforme cada caso e são detalhados na consulta.',
+      'O Dr. Luís Fernando avalia o seu caso, escuta o que te incomoda e te diz com franqueza o que é indicado para você. O tempo de recuperação e os resultados variam conforme cada caso e são detalhados na consulta.',
     expect: [
       'Avaliação da pele',
       'Explicação clara das opções',
