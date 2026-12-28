@@ -293,7 +293,7 @@ export const mentoria = {
   headline: 'Estética avançada,',
   headlineAccent: 'ensinada por quem pratica.',
   intro:
-    'Além da atuação clínica, o Dr. Luís Fernando compartilha sua experiência e conhecimento com outros profissionais por meio de mentorias em estética avançada. Uma oportunidade de aprimorar técnicas, desenvolver habilidades e aperfeiçoar o olhar clínico, sempre com foco em ciência, segurança e naturalidade.',
+    'Além da atuação clínica, o Dr. Luís Fernando também é professor de pós-graduação na área de Harmonização Orofacial e compartilha sua experiência e conhecimento com outros profissionais por meio de mentorias em estética avançada, contribuindo para o aprimoramento técnico e o desenvolvimento de um olhar clínico mais apurado, sempre com foco em ciência, segurança e naturalidade.',
   forWhom: [
     'Profissionais da saúde que atuam ou querem atuar com estética facial',
     'Quem busca aprofundar técnica com acompanhamento próximo',
