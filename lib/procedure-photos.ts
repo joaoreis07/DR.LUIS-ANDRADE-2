@@ -28,7 +28,7 @@ export const procedurePhotos: Record<string, Photo[]> = {
     {"src":"/images/procedimentos/peelings-quimicos/971499875_1487212656316465_2650929818705898754_n.webp","alt":"Foto de Peelings químicos","width":1600,"height":1600},
     {"src":"/images/procedimentos/peelings-quimicos/981657792_1698243801980616_7279593837670215287_n.webp","alt":"Foto de Peelings químicos","width":1536,"height":1488},
     {"src":"/images/procedimentos/peelings-quimicos/AFC8BFCE-EE6B-4767-87E5-D7F63D9558BD.png","alt":"Foto de Peelings químicos","width":1254,"height":1254},
-    {"src":"/images/procedimentos/peelings-quimicos/caso-06-lado-a-lado.webp","alt":"Antes e depois de peeling químico na região dos olhos e maçãs do rosto","width":2000,"height":800},
+    {"src":"/images/procedimentos/peelings-quimicos/caso-06-antes-e-depois.png","alt":"Antes e depois de peeling químico na região dos olhos e maçãs do rosto","width":1774,"height":887},
   ],
   "preenchimento-labial": [
     {"src":"/images/procedimentos/preenchimento-labial/IMG_7405.PNG","alt":"Foto de Preenchimento labial","width":896,"height":1200},
