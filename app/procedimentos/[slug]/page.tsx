@@ -80,7 +80,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
           <div className="relative lg:col-span-5">
             <div className="pointer-events-none absolute -right-5 bottom-0 top-12 w-3/4 bg-card sm:-right-8 lg:-right-24" aria-hidden="true" />
             <div
-              className={`animate-curtain relative mx-auto w-full overflow-hidden bg-card ${hasResults ? 'aspect-[2/1]' : photos.length ? 'aspect-square' : 'aspect-[3/4] sm:w-[60%] lg:w-full'}`}
+              className={`animate-curtain relative mx-auto w-full overflow-hidden bg-card ${slug === 'harmonizacao-orofacial' || slug === 'peelings-quimicos' ? 'aspect-square' : hasResults ? 'aspect-[2/1]' : photos.length ? 'aspect-square' : 'aspect-[3/4] sm:w-[60%] lg:w-full'}`}
               style={d(150)}
             >
               <Image

@@ -215,7 +215,7 @@ export const procedures: Procedure[] = [
       'Produtos regularizados e protocolos atualizados',
       'Acompanhamento depois do procedimento',
     ],
-    cover: portraits.procedureC,
+    cover: p('/images/procedimentos/harmonizacao-orofacial/caso-06-antes-e-depois.png', 'Antes e depois de harmonização orofacial, comparação frontal do rosto', 1254, 1254),
     results: [
       pair('harmonizacao-orofacial', 1, 'Caso 01', 'Face', [628, 1254], [606, 1254]),
     ],
