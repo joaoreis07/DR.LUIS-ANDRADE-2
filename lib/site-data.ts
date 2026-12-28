@@ -285,7 +285,7 @@ export const procedures: Procedure[] = [
     cover: p('/images/procedimentos/microagulhamento/caso-02-acne.webp', 'Antes e depois de microagulhamento em pele com cicatrizes de acne', 1536, 1488),
     results: [],
     videos: [
-      { id: 'microagulhamento-procedimento', title: 'Microagulhamento: procedimento', src: '/videos/procedimentos/microagulhamento/IMG_2645.MOV', poster: '/images/procedimentos/microagulhamento/caso-02-acne.webp', muted: true },
+      { id: 'microagulhamento-procedimento', title: 'Microagulhamento: procedimento', src: '/videos/procedimentos/microagulhamento/IMG_2645.MOV', muted: true },
     ],
   },
   {
