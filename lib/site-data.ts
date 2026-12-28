@@ -276,7 +276,7 @@ export const procedures: Procedure[] = [
       'Orientação de cuidados antes e depois',
       'Acompanhamento do processo',
     ],
-    cover: p('/images/procedimentos/peelings-quimicos/caso-06-antes-e-depois.webp', 'Antes e depois de peeling químico na região dos olhos e maçãs do rosto', 1584, 1616),
+    cover: p('/images/procedimentos/peelings-quimicos/caso-06-lado-a-lado.webp', 'Antes e depois de peeling químico na região dos olhos e maçãs do rosto', 2000, 800),
     results: [],
     videos: [
       { id: 'peeling-drive', title: 'Peeling químico: procedimento e resultado', src: '/videos/peelings-quimicos/copy_F55FE866-F552-463A-AAFE-28C281877D38.mov', poster: '/images/procedimentos/peelings-quimicos/AFC8BFCE-EE6B-4767-87E5-D7F63D9558BD.png', muted: true },
